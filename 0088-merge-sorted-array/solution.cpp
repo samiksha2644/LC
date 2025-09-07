@@ -1,30 +1,47 @@
-//class Solution {
-// public:
-//     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        
-//     }
-// };
-
 class Solution {
 public:
     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) 
     {
-        int i = m - 1;         // Pointer for nums1 (valid elements)
-        int j = n - 1;         // Pointer for nums2
-        int k = m + n - 1;     // Pointer for placement in nums1
+        int idx = nums1.size()-1;
+        int i=m-1, j=n-1;
 
-        // Merge from the back to avoid overwriting nums1's elements
-        while (i >= 0 && j >= 0) {
-            if (nums1[i] > nums2[j]) {
-                nums1[k--] = nums1[i--];
-            } else {
-                nums1[k--] = nums2[j--];
-            }
+        if (n==0) return;
+
+        if (m==0) 
+        {
+            for(int i=0; i<n; i++)
+            {nums1[i] = nums2[i];}
+            return; 
         }
-        // If nums2 still has elements, copy them
-        while (j >= 0) {
-            nums1[k--] = nums2[j--];
+
+        while(i>=0 && j>=0 && idx>=0)
+        {
+            if(i>=0 && nums1[i] >= nums2[j])
+            {
+               nums1[idx] = nums1[i];
+               i-- ;
+            } 
+
+            else 
+            {
+               if(j>=0 && nums1[i] <= nums2[j])
+               { nums1[idx] = nums2[j];
+               j-- ; }
+            } 
+ 
+            idx--;
         }
-        // If nums1 has elements left, they're already in place
+
+        if(i<0)
+        {
+            for(int k = idx; k>=0; k--)
+            { nums1[idx] = nums2[k]; idx-- ;}
+        }
+
+        if(j<0)
+        {
+            for(int k = idx; k>=0; k--)
+            { nums1[idx] = nums1[k]; idx-- ;}
+        }
     }
 };
