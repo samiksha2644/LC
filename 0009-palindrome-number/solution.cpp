@@ -2,22 +2,19 @@ class Solution {
 public:
     bool isPalindrome(int x) 
     {
-        bool c = false;
-        int mod, temp = x; 
-        long long int sum=0; 
+       if(x<0) return false;
 
-        if(x<0) return c;
+       int rem, mul = 1, temp = x;
+       long int sum = 0;
+       while(temp>0)
+       {
+            rem = temp%10;
+            temp /= 10;
 
-        while(temp>0)
-        {
-            mod = temp%10;
-            temp = temp/10;
-            sum = sum*10 + mod;      
-        }
+            sum = sum*10 + rem;
+       }
 
-        if(sum == x)
-        c = true;
-
-        return c;
+       if(sum == x) return true;
+       else return false;
     }
 };
