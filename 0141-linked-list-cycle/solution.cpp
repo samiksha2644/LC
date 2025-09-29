@@ -12,6 +12,23 @@ public:
     {
        if(head == NULL) return false;
        if(head->next == NULL) return false;
+       ListNode *slow = head; ListNode *fast = head->next;
+       while(fast != NULL && fast->next != NULL)
+       {
+            slow = slow->next;
+            fast = fast->next->next;
+            if(slow == fast) return true;
+       }
+
+        return false;
+
+    }
+};
+
+/* 
+
+if(head == NULL) return false;
+       if(head->next == NULL) return false;
        ListNode *slow = head;
        ListNode *fast = head;
        while(fast!=NULL && fast->next != NULL)
@@ -24,5 +41,6 @@ public:
         if(slow==fast)
         return true;
         else return false;   
-    }
-};
+
+
+*/
