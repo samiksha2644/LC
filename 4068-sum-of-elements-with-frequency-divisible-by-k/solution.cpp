@@ -2,21 +2,26 @@ class Solution {
 public:
     int sumDivisibleByK(vector<int>& nums, int k) 
     {
-        sort(nums.begin(), nums.end());
         int n = nums.size();
-        int sum = 0, freq = 1, i;
+        int f = 1, sum = 0, i;
+        if(n == 0) return 0;
+        sort(nums.begin(), nums.end());
         for(i=1; i<n; i++)
         {
-            if(nums[i-1] == nums[i]) freq++;
+            if(nums[i] == nums[i-1])
+                f++ ;
             else
             {
-                if(freq%k == 0)
-                sum += freq*nums[i-1];
-                
-                freq = 1;
-            }      
+                if(f%k == 0)
+                    sum += f*nums[i-1];
+
+                f = 1;
+            }
         }
-        if(freq%k == 0) sum+=nums[i-1]*freq;
+        
+        if(f%k == 0)
+        sum += f*nums[i-1];
+
         return sum;
     }
 };
