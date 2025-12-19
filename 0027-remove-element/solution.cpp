@@ -8,10 +8,9 @@ public:
             if(nums[i] != val)
             {
                 nums[k] = nums[i];
-                k++ ;
+                k++;
             }
         }
-
         return k;
     }
 };
