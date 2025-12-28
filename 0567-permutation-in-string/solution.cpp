@@ -1,6 +1,6 @@
-class Solution {
+class Solution 
+{
 public:
-
     bool isFreqSame(int freq1[26], int freq2[26])
     {
         for(int i=0; i<26; i++)
@@ -14,26 +14,61 @@ public:
     bool checkInclusion(string s1, string s2) 
     {
         int freq[26] = {0};
-
         for(int i=0; i<s1.length(); i++)
         {
             freq[s1[i] - 'a']++ ;
-        }
+        }        
 
         int windSize = s1.length();
 
-        for(int i=0; i<s2.length(); i++)
+        for(int i=0; i <= s2.length(); i++)
         {
-            int windFreq[26] = {0} , windIdx = 0, idx = i;
-
-            while(windIdx < windSize  && idx < s2.length())
+            int windIdx = 0, idx = i;
+            int windFreq[26] = {0};
+            while(windIdx < windSize && idx < s2.length())
             {
-                windFreq[s2[idx] - 'a']++ ; windIdx++; idx++ ;
+                windFreq[s2[idx] - 'a']++ ;
+                windIdx++ ; idx++;
             }
 
-            if(isFreqSame(windFreq, freq)) return true;
+            if(isFreqSame(freq, windFreq)) return true;
         }
 
         return false;
     }
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // int freq[26] = {0};
+
+        // for(int i=0; i<s1.length(); i++)
+        // {
+        //     freq[s1[i] - 'a']++ ;
+        // }
+
+        // int windSize = s1.length();
+
+        // for(int i=0; i<s2.length(); i++)
+        // {
+        //     int windFreq[26] = {0} , windIdx = 0, idx = i;
+
+        //     while(windIdx < windSize  && idx < s2.length())
+        //     {
+        //         windFreq[s2[idx] - 'a']++ ; windIdx++; idx++ ;
+        //     }
+
+        //     if(isFreqSame(windFreq, freq)) return true;
+        // }
+
+        // return false;
