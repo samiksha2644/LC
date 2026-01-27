@@ -1,36 +1,43 @@
-class Solution {
+class Solution 
+{
 public:
-    vector<int> spiralOrder(vector<vector<int>>& matrix) {
-        vector<int> res;
-        int m = matrix.size(), n = matrix[0].size();
-        int top = 0, bottom = m - 1, left = 0, right = n - 1;
-
-        while (top <= bottom && left <= right) {
-            // Traverse from Left to Right
-            for (int i = left; i <= right; ++i)
-                res.push_back(matrix[top][i]);
-            ++top;
-
-            // Traverse from Top to Bottom
-            for (int i = top; i <= bottom; ++i)
-                res.push_back(matrix[i][right]);
-            --right;
-
-            // Traverse from Right to Left
-            if (top <= bottom) {
-                for (int i = right; i >= left; --i)
-                    res.push_back(matrix[bottom][i]);
-                --bottom;
+    vector<int> spiralOrder(vector<vector<int>>& mat) 
+    {
+        vector<int> ans;
+        int m = mat.size(), n = mat[0].size();
+        int strow = 0, stcol = 0, erow = m-1, ecol = n-1;
+        while(strow <= erow && stcol <= ecol)
+        {
+            //print toprow cells
+            for(int j = stcol; j<=ecol; j++)
+            {
+                ans.push_back(mat[strow][j]);
             }
 
-            // Traverse from Bottom to Top
-            if (left <= right) {
-                for (int i = bottom; i >= top; --i)
-                    res.push_back(matrix[i][left]);
-                ++left;
+            //print rightcol cells
+            for(int i = stcol+1; i<=erow; i++)
+            {
+                ans.push_back(mat[i][ecol]);
             }
+
+            //print bottom row cells
+            for(int j=ecol-1; j>=stcol; j--)
+            {
+                if(strow == erow) break;
+                ans.push_back(mat[erow][j]);
+            }
+
+            //print left col cells
+            for(int i = erow-1; i>strow; i--)
+            {
+                if(stcol == ecol) break;
+                ans.push_back(mat[i][stcol]);
+            }
+
+            strow++, erow--, stcol++, ecol-- ;
         }
-        return res;
+
+        return ans;
     }
 };
 
