@@ -1,35 +1,35 @@
 class Solution {
 public:
-    int widthOfBinaryTree(TreeNode* root) {
-        if (!root) return 0;
+    int widthOfBinaryTree(TreeNode* root) 
+    {
+       if(root==NULL) return 0;
 
-        long long ans = 0;
-        queue<pair<TreeNode*, unsigned long long>> q;
-        q.push({root, 0});
+       queue<pair<TreeNode *, unsigned long long>> q;
+       q.push({root, 0});
+       int maxWidth = 0;
 
-        while (!q.empty()) {
-            int sz = q.size();
-            unsigned long long mn = q.front().second;
-            unsigned long long first = 0, last = 0;
+       while(!q.empty())
+       {
+            int currLevelSize = q.size();
+            unsigned long long stIdx = q.front().second, endIdx = q.back().second;
+            maxWidth = max(maxWidth, (int)(endIdx-stIdx+1));
 
-            for (int i = 0; i < sz; i++) {
-                auto [node, idx] = q.front();
+            for(int i=0; i<currLevelSize; i++)
+            {
+                auto curr = q.front();
                 q.pop();
 
-                idx -= mn;
-
-                if (i == 0) first = idx;
-                if (i == sz - 1) last = idx;
-
-                if (node->left)
-                    q.push({node->left, 2 * idx + 1});
-                if (node->right)
-                    q.push({node->right, 2 * idx + 2});
+                if(curr.first->left)
+                {
+                    q.push({curr.first->left, (2*curr.second)+1});
+                }
+                if(curr.first->right)
+                {
+                    q.push({curr.first->right, (2*curr.second)+2});
+                }
             }
+       }
 
-            ans = max(ans, (long long)(last - first + 1));
-        }
-
-        return ans;
+       return maxWidth;
     }
 };
