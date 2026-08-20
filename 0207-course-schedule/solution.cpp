@@ -1,45 +1,49 @@
 class Solution {
 public:
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        
-        vector<vector<int>> adj(numCourses);
-        vector<int> indegree(numCourses, 0);
 
-        // Build graph
-        for(auto p : prerequisites) {
+    bool dfs(int i, vector<int> &vis, vector<vector<int>> &graph)
+    {
+        if(vis[i] == 1) return false;
+        else if(vis[i] == 2) return true;
+
+        vis[i] = 1;
+
+        for(auto &next : graph[i])
+        {
+            if(!dfs(next, vis, graph)) return false;
+        }
+
+        vis[i] = 2;
+
+        return true;
+
+
+    }
+
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) 
+    {
+        vector<int> vis(numCourses, 0);
+        vector<vector<int>> graph(numCourses);
+
+        for(auto &p: prerequisites)
+        {
             int course = p[0];
-            int prerequisite = p[1];
+            int pre = p[1];
 
-            adj[prerequisite].push_back(course);
-            indegree[course]++;
+            graph[pre].push_back(course);
         }
 
-        queue<int> q;
 
-        // Courses with no prerequisites
-        for(int i = 0; i < numCourses; i++) {
-            if(indegree[i] == 0) {
-                q.push(i);
+        for(int i=0; i<numCourses; i++)
+        {
+            if(!dfs(i, vis, graph))
+            {
+                return false;
             }
         }
 
-        int count = 0;
-
-        while(!q.empty()) {
-            int course = q.front();
-            q.pop();
-
-            count++;
-
-            for(int next : adj[course]) {
-                indegree[next]--;
-
-                if(indegree[next] == 0) {
-                    q.push(next);
-                }
-            }
-        }
-
-        return count == numCourses;
+        return true;
     }
 };
+
+
