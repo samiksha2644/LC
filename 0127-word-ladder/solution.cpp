@@ -4,56 +4,47 @@ public:
     {
         unordered_set<string> st(wordList.begin(), wordList.end());
 
-        // If endWord is not present, transformation is impossible
-        if(st.find(endWord) == st.end())
-            return 0;
-
         queue<string> q;
+         
+        if(st.find(endWord) == st.end()) return 0;
+
         q.push(beginWord);
 
         int level = 1;
-
         while(!q.empty())
         {
-            int size = q.size();
+            int sz = q.size();
 
-            while(size--)
+            while(sz--)
             {
                 string word = q.front();
                 q.pop();
 
-                // Try changing every character
-                for(int i = 0; i < word.size(); i++)
+                for(int i=0; i<beginWord.size(); i++)
                 {
                     char original = word[i];
 
-                    for(char ch = 'a'; ch <= 'z'; ch++)
+                    for(char ch = 'a'; ch<='z'; ch++)
                     {
-                        if(ch == original)
-                            continue;
+                        if(ch == original) continue;
 
                         word[i] = ch;
 
-                        // Valid transformation
                         if(st.find(word) != st.end())
                         {
-                            if(word == endWord)
-                                return level + 1;
-
-                            q.push(word);
-
-                            // Mark as visited
+                            if(word == endWord) return level+1;
                             st.erase(word);
+                            q.push(word);
                         }
                     }
 
-                    // Restore original character
                     word[i] = original;
-                }
+                }              
             }
 
             level++;
         }
+
 
         return 0;
     }
