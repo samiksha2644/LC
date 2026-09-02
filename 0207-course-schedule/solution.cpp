@@ -1,49 +1,49 @@
 class Solution {
 public:
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        
+        vector<vector<int>> adj(numCourses);
+        vector<int> indegree(numCourses, 0);
 
-    bool dfs(int i, vector<int> &vis, vector<vector<int>> &graph)
-    {
-        if(vis[i] == 1) return false;
-        else if(vis[i] == 2) return true;
+        // Build graph
+        for(auto it : prerequisites) {
+            int course = it[0];
+            int prerequisite = it[1];
 
-        vis[i] = 1;
-
-        for(auto &next : graph[i])
-        {
-            if(!dfs(next, vis, graph)) return false;
+            adj[prerequisite].push_back(course);
+            indegree[course]++;
         }
 
-        vis[i] = 2;
+        queue<int> q;
 
-        return true;
-
-
-    }
-
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) 
-    {
-        vector<int> vis(numCourses, 0);
-        vector<vector<int>> graph(numCourses);
-
-        for(auto &p: prerequisites)
-        {
-            int course = p[0];
-            int pre = p[1];
-
-            graph[pre].push_back(course);
-        }
-
-
-        for(int i=0; i<numCourses; i++)
-        {
-            if(!dfs(i, vis, graph))
-            {
-                return false;
+        // Courses having no prerequisites
+        for(int i = 0; i < numCourses; i++) {
+            if(indegree[i] == 0) {
+                q.push(i);
             }
         }
 
-        return true;
+        int count = 0;
+
+        while(!q.empty()) {
+
+            int node = q.front();
+            q.pop();
+
+            count++;
+
+            for(int neighbour : adj[node]) {
+
+                indegree[neighbour]--;
+
+                if(indegree[neighbour] == 0) {
+                    q.push(neighbour);
+                }
+            }
+        }
+
+        // If we processed every course,
+        // there was no cycle
+        return count == numCourses;
     }
 };
-
-
