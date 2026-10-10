@@ -59,7 +59,7 @@ public:
         int V = isConnected.size();
         DisjointSet ds(V);
 
-        // create an adj list from adj matrix        
+        // union the components from the adj matrix      
         for(int i=0; i<V; i++)
         {
             for(int j=0; j<V; j++)
