@@ -2,14 +2,12 @@ class Solution {
 public:
     int singleNumber(vector<int>& nums) 
     {
-    int item = 0;
-    for(int val: nums)
+        int ans = 0;
+        for(int it : nums)    
         {
-            item = item ^ val;
+            ans ^= it;
         }
-        return item;
+
+        return ans;
     }
 };
-
-
-// vector<int> num = {1,2,1,2,5}
